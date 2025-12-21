@@ -2,7 +2,13 @@ package main
 
 import (
 	"fmt"
+	"os"
 )
+
+func writeBalanceToFile(balance float64){
+  balanceText := fmt.Sprint(balance)
+  os.WriteFile("balance.txt", []byte(balanceText), 0644)
+}
 
 var balance float64 = 1000.0 // Initial balance
 
@@ -52,6 +58,7 @@ func depositMoney(){
     
     balance += amount
     fmt.Printf("Deposited $%.2f successfully. New balance: $%.2f\n", amount, balance) 
+	writeBalanceToFile(balance)
 }
 
 func withdrawMoney() {
@@ -71,4 +78,5 @@ func withdrawMoney() {
     
     balance -= amount
     fmt.Printf("Withdrew $%.2f successfully. New balance: $%.2f\n", amount, balance)
+	writeBalanceToFile(balance)
 }
